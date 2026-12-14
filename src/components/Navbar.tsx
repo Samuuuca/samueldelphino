@@ -1,47 +1,79 @@
-import { Link } from '@tanstack/react-router'
+import { useEffect, useState } from 'react'
+import { Icone } from './Icone'
+
+const secoes = [
+  { id: 'sobre', rotulo: 'Sobre' },
+  { id: 'tecnologias', rotulo: 'Tecnologias' },
+  { id: 'projetos', rotulo: 'Projetos' },
+  { id: 'experiencia', rotulo: 'Experiência' },
+  { id: 'contato', rotulo: 'Contato' },
+]
+
+function lerTema(): string | null {
+  try {
+    return localStorage.getItem('tema')
+  } catch {
+    return null
+  }
+}
 
 export function Navbar() {
-  return (
-    // Container fixo no topo, centralizando o menu
-    <div className="fixed top-6 left-0 right-0 z-50 flex justify-center w-full pointer-events-none px-4">
-      
-      {/* O menu em si (Pílula) */}
-      <nav className="pointer-events-auto flex items-center gap-1 p-1.5 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200 dark:border-slate-700 rounded-full shadow-lg shadow-slate-200/50 dark:shadow-black/20 transition-all">
-        
-        <Link
-          to="/"
-          activeOptions={{ exact: true }}
-          className="px-5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          activeProps={{
-            // Estilo aplicado apenas quando a rota está ativa
-            className: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold shadow-sm',
-          }}
-        >
-          Início
-        </Link>
-        
-        <Link
-          to="/about"
-          className="px-5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          activeProps={{
-            className: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold shadow-sm',
-          }}
-        >
-          Sobre
-        </Link>
+  const [ativa, setAtiva] = useState('')
+  const [progresso, setProgresso] = useState(0)
 
-        {/* Adicione mais rotas conforme o seu projeto cresce */}
-        <Link
-          to="/projetos"
-          className="px-5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          activeProps={{
-            className: 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold shadow-sm',
-          }}
-        >
-          Projetos
-        </Link>
-      </nav>
-      
-    </div>
+  useEffect(() => {
+    const salvo = lerTema()
+    if (salvo) document.documentElement.dataset.theme = salvo
+  }, [])
+
+  useEffect(() => {
+    const aoRolar = () => {
+      const altura = document.documentElement.scrollHeight - innerHeight
+      setProgresso(altura > 0 ? scrollY / altura : 0)
+      let atual = ''
+      for (const s of secoes) {
+        const el = document.getElementById(s.id)
+        if (el && el.getBoundingClientRect().top < innerHeight * 0.4) atual = s.id
+      }
+      setAtiva(atual)
+    }
+    aoRolar()
+    addEventListener('scroll', aoRolar, { passive: true })
+    return () => removeEventListener('scroll', aoRolar)
+  }, [])
+
+  const trocarTema = () => {
+    const raiz = document.documentElement
+    const atual = raiz.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    const proximo = atual === 'dark' ? 'light' : 'dark'
+    raiz.dataset.theme = proximo
+    try {
+      localStorage.setItem('tema', proximo)
+    } catch {
+      // sem armazenamento: o tema vale só nesta visita
+    }
+  }
+
+  return (
+    <header>
+      <div className="wrap">
+        <a className="me" href="#inicio">
+          <i>SD</i>
+          <span>Samuel Delphino</span>
+        </a>
+        <nav aria-label="Seções">
+          {secoes.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className={ativa === s.id ? 'on' : ''}>
+              {s.rotulo}
+            </a>
+          ))}
+        </nav>
+        <button className="tbtn" type="button" aria-label="Alternar tema claro e escuro" onClick={trocarTema}>
+          <Icone nome="sun" className="sun" />
+          <Icone nome="moon" className="moon" />
+        </button>
+      </div>
+      <div className="prog" style={{ transform: `scaleX(${progresso})` }} />
+    </header>
   )
 }
