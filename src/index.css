@@ -230,6 +230,41 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .formacao dt{font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.025em}
 .formacao dd{margin:4px 0 0;color:var(--soft)}
 
+/* disciplinas: anéis de nota */
+.disciplinas-titulo{margin:clamp(32px,4vw,56px) 0 28px;font-size:28px;letter-spacing:-.035em}
+.disciplinas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,40px)}
+.disciplinas li{display:flex;align-items:center;gap:16px;line-height:1.3}
+.anel{position:relative;flex:none;width:84px}
+.anel svg{display:block;transform:rotate(-90deg)}
+.anel circle{fill:none;stroke:color-mix(in srgb,var(--acento-texto) 18%,transparent);stroke-width:11}
+.anel .nota{stroke:var(--acento-texto)}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font-size:23px;font-weight:650;letter-spacing:-.04em}
+
+/* maratona: balões que estouram */
+.sem-topo{padding-top:0}
+.maratona{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:36px;overflow:hidden;background:linear-gradient(170deg,#a9d3ff,#e6f3ff 75%)}
+:root[data-theme=dark] .maratona{background:linear-gradient(170deg,#0a2b5e,#0b1526 80%)}
+.maratona-texto{padding:clamp(28px,5vw,72px);padding-right:0;align-self:center}
+.maratona h2{font-size:clamp(34px,4.4vw,58px)}
+.maratona .cargo{color:inherit;font-size:19px;margin-bottom:12px}
+.maratona h2+p{margin-top:20px;font-size:clamp(18px,1.6vw,21px);max-width:34em}
+.maratona-nota{margin-top:20px;font-size:15px;opacity:.8}
+.baloes{position:relative;min-height:460px;margin-right:24px}
+.balao{position:absolute;pointer-events:none;animation:flutua calc(4.5s + var(--i)*.6s) ease-in-out calc(var(--i)*-1.3s) infinite alternate}
+.baloes:not(.ativa) .balao{animation-play-state:paused}
+@keyframes flutua{from{transform:translateY(16px) rotate(-3deg)}to{transform:translateY(-8px) rotate(4deg)}}
+.balao svg{display:block;width:100%;overflow:visible;animation:enche .9s var(--mola)}
+@keyframes enche{from{transform:translateY(260px) scale(.5);opacity:0}}
+.bexiga{fill:var(--cor);pointer-events:auto;cursor:pointer;transform-origin:50px 120px;transition:transform .3s var(--mola)}
+.bexiga:hover{transform:scale(1.06)}
+.brilho{fill:none;stroke:#ffffffa6;stroke-width:7;stroke-linecap:round}
+.fio{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.45}
+.estalo{fill:none;stroke:var(--cor);stroke-width:7;stroke-linecap:round;visibility:hidden;transform-origin:50px 62px}
+.estourado svg{animation:none}
+.estourado :is(.bexiga,.fio){visibility:hidden}
+.estourado .estalo{visibility:visible;animation:estala .4s ease-out forwards}
+@keyframes estala{from{transform:scale(.5)}to{transform:scale(1.5);opacity:0}}
+
 /* cursos: cartões em uma carteira */
 .cursos{padding-top:0}
 .cursos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(28px,6vw,96px);align-items:center}
@@ -283,6 +318,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .linha-tempo::after{animation:cresce linear both;animation-timeline:view();animation-range:cover 25% cover 75%}
 .app,.convite,.bancada,.ajustes,.destaques li{animation:chega linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
 .passe-curso{animation:guarda linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+.anel .nota{animation:desenha linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
 .gobarber h2{animation:aproxima linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 }}
 @keyframes abre-tampa{from{transform:rotateX(-44deg)}to{transform:none}}
@@ -290,6 +326,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @keyframes cresce{from{transform:scaleY(0)}}
 @keyframes chega{from{scale:.92;translate:0 50px}}
 @keyframes guarda{from{translate:0 calc(20px + var(--i)*16px);rotate:calc((var(--i) - 2.5)*1.2deg)}}
+@keyframes desenha{from{stroke-dasharray:0 10}}
 @keyframes aproxima{from{scale:.6}}
 
 /* transições de tema e de filtro */
@@ -308,13 +345,15 @@ nav{position:fixed;inset:52px 0 auto;height:calc(100dvh - 52px);flex-direction:c
 .aberto nav{visibility:visible;opacity:1;transform:none}
 header.aberto::before{background:var(--bg)}
 nav a{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.04em;padding:10px 0;color:var(--ink)}
-.oficina,.demo,.tec,.sobre,.cursos .wrap,.contato .wrap{grid-template-columns:minmax(0,1fr)}
+.oficina,.demo,.tec,.sobre,.maratona,.cursos .wrap,.contato .wrap{grid-template-columns:minmax(0,1fr)}
 .bancada{min-height:400px}
 .demo-pe{grid-column:1}
 .demo{gap:36px}.demo-pe{margin-top:-24px}
 .fluxo{gap:2px}.fluxo button{min-height:52px;padding:10px 18px}
 .aviso{right:-6px}
-.feitos,.recursos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maratona-texto{padding-right:clamp(28px,5vw,72px);padding-bottom:0}
+.baloes{min-height:380px;max-width:460px;margin:24px 24px 0}
+.feitos,.recursos,.disciplinas{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tec-onde{bottom:12px;top:auto;min-height:118px;padding:16px 20px;border-radius:22px;background:var(--vidro);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 8px 32px #0003}
 .tec-onde strong{font-size:22px}
 .tec-onde ul{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:16px}
@@ -332,7 +371,9 @@ nav a{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.04em;paddi
 .previa{padding:28px 16px}
 .base{display:none}
 .filtros button{padding:0 14px}
-.feitos,.recursos,.destaques,.formacao{grid-template-columns:minmax(0,1fr)}
+.baloes{min-height:330px}.balao{zoom:.78}
+.disciplinas{gap:20px}
+.feitos,.recursos,.destaques,.disciplinas,.formacao{grid-template-columns:minmax(0,1fr)}
 .slot{grid-template-columns:48px minmax(0,1fr) auto;padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){

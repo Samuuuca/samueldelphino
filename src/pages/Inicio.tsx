@@ -4,13 +4,14 @@ import { Carteira } from '../components/Carteira'
 import { Cena } from '../components/Cena'
 import { Convite } from '../components/Convite'
 import { DemoGoBarber } from '../components/DemoGoBarber'
+import { Maratona } from '../components/Maratona'
 import { Frase } from '../components/Frase'
 import { Icone } from '../components/Icone'
 import { NomeElastico } from '../components/NomeElastico'
 import { Notebook } from '../components/Notebook'
 import { Oficina } from '../components/Oficina'
 import { Tecnologias } from '../components/Tecnologias'
-import { experiencias, filtros, formacao, gobarber, perfil, projetos, type Categoria } from '../data/perfil'
+import { disciplinas, experiencias, filtros, formacao, gobarber, perfil, projetos, type Categoria } from '../data/perfil'
 import { transicao } from '../movimento'
 
 type Filtro = 'todos' | Categoria
@@ -211,6 +212,27 @@ export function Inicio() {
               </div>
             ))}
           </dl>
+          <h3 className="disciplinas-titulo">Disciplinas em destaque</h3>
+          <ul className="disciplinas">
+            {disciplinas.map((d) => (
+              <li key={d.nome}>
+                <div className="anel">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="43" />
+                    <circle className="nota" cx="50" cy="50" r="43" pathLength="10" strokeDasharray={`${d.nota} 10`} />
+                  </svg>
+                  <b>{d.nota.toLocaleString('pt-BR')}</b>
+                </div>
+                <span>{d.nome}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band sem-topo" id="maratona">
+        <div className="wrap">
+          <Maratona />
         </div>
       </section>
 

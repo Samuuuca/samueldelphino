@@ -168,6 +168,25 @@ export const formacao: { titulo: string; detalhe: string }[] = [
   { titulo: 'Técnico em Administração integrado ao Ensino Médio', detalhe: 'ETEC de Piedade, 2019 a 2021' },
 ]
 
+// Disciplinas em destaque da graduação, com as notas do histórico. O histórico em si tem CPF e RG: não publique.
+export const disciplinas: { nome: string; nota: number }[] = [
+  { nome: 'Programação orientada a objetos aplicada', nota: 10 },
+  { nome: 'Gestão de projetos', nota: 10 },
+  { nome: 'Estrutura de dados', nota: 9.5 },
+  { nome: 'Análise de algoritmos', nota: 9.5 },
+  { nome: 'Trabalho de conclusão, o Facilibras', nota: 9.5 },
+  { nome: 'Programação para dispositivos móveis', nota: 9.3 },
+  { nome: 'Processamento de imagem e visão computacional', nota: 9.2 },
+  { nome: 'Interface humano-computador', nota: 9 },
+]
+
+export const maratona = {
+  evento: 'ICPC, setembro de 2025',
+  titulo: 'Menção honrosa na Maratona de Programação.',
+  texto:
+    'Competi em trio pela UNIP Sorocaba na primeira fase brasileira do ICPC, a competição internacional universitária de programação.',
+}
+
 // Cursos com certificado. Não publique os PDFs: eles mostram CPF.
 export const cursos: { nome: string; horas: number; instituicao: string; quando: string; conteudo: string; cor: string }[] = [
   {
