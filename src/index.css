@@ -62,7 +62,8 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .hero{padding:clamp(36px,7vh,84px) max(5vw,20px) clamp(72px,9vw,128px);overflow:clip}
 .hero-texto{text-align:center;max-width:1240px;margin-inline:auto}
 .cargo{font-size:clamp(19px,2vw,26px);font-weight:600;letter-spacing:-.025em;color:var(--acento-texto)}
-.hero h1{font:700 clamp(56px,10vw,136px)/.98 Archivo,Inter,system-ui,sans-serif;font-stretch:92%;letter-spacing:-.045em;margin:8px 0 20px;cursor:default;touch-action:pan-y}
+/* Sem o atalho `font`: ao compactar, o build junta nele o font-stretch em %, o que é inválido e anula a regra. */
+.hero h1{font-family:Archivo,Inter,system-ui,sans-serif;font-size:clamp(56px,10vw,136px);font-weight:700;line-height:.98;font-stretch:92%;letter-spacing:-.045em;margin:8px 0 20px;cursor:default;touch-action:pan-y}
 .letras{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.2em}
 .palavra{white-space:nowrap}
 .palavra>span{display:inline-block}
