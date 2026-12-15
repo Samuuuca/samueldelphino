@@ -5,6 +5,7 @@ import { Icone } from './Icone'
 const secoes = [
   { id: 'oficina', rotulo: 'Oficina' },
   { id: 'projetos', rotulo: 'Projetos' },
+  { id: 'pdf', rotulo: 'PDF' },
   { id: 'tecnologias', rotulo: 'Tecnologias' },
   { id: 'sobre', rotulo: 'Sobre' },
   { id: 'experiencia', rotulo: 'Experiência' },

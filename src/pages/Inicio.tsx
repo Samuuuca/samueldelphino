@@ -5,6 +5,7 @@ import { Cena } from '../components/Cena'
 import { Convite } from '../components/Convite'
 import { DemoGoBarber } from '../components/DemoGoBarber'
 import { Maratona } from '../components/Maratona'
+import { FerramentaPdf } from '../components/FerramentaPdf'
 import { Frase } from '../components/Frase'
 import { Icone } from '../components/Icone'
 import { NomeElastico } from '../components/NomeElastico'
@@ -56,13 +57,20 @@ function Projetos() {
               <h3>{p.nome}</h3>
               <p>{p.descricao}</p>
               <p className="stack">{p.stack.join(', ')}</p>
-              {p.codigo ? (
-                <a className="seta" href={p.codigo} target="_blank" rel="noopener">
-                  Ver código<span className="sr-only"> de {p.nome} no GitHub</span>
-                </a>
-              ) : (
-                <span className="priv">Código não publicado</span>
-              )}
+              <div className="proj-links">
+                {p.usar && (
+                  <a className="seta" href={p.usar}>
+                    Usar aqui
+                  </a>
+                )}
+                {p.codigo ? (
+                  <a className="seta" href={p.codigo} target="_blank" rel="noopener">
+                    Ver código<span className="sr-only"> de {p.nome} no GitHub</span>
+                  </a>
+                ) : (
+                  <span className="priv">Código não publicado</span>
+                )}
+              </div>
             </div>
           </article>
         ))}
@@ -154,7 +162,17 @@ export function Inicio() {
         </div>
       </section>
 
-      <section className="band" id="tecnologias">
+      <section className="band" id="pdf">
+        <div className="wrap">
+          <div className="titulo">
+            <h2>Leve algo útil daqui.</h2>
+            <p>Junte vários PDFs em um ou separe só as páginas que precisa. É de graça e roda no seu navegador.</p>
+          </div>
+          <FerramentaPdf />
+        </div>
+      </section>
+
+      <section className="band sem-topo" id="tecnologias">
         <div className="wrap">
           <h2>Tecnologias</h2>
           <p className="intro">Escolha uma para ver em quais projetos ela aparece.</p>

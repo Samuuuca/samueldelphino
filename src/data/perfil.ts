@@ -79,6 +79,8 @@ export const projetos: {
   etiqueta: string
   cores: [string, string]
   codigo?: string
+  // Seção deste site onde dá para usar o projeto.
+  usar?: string
 }[] = [
   {
     nome: 'SITRAS',
@@ -132,6 +134,7 @@ export const projetos: {
     etiqueta: 'Desktop',
     cores: ['#5527ad', '#b697ff'],
     codigo: 'https://github.com/Samuuuca/pdf_solutions',
+    usar: '#pdf',
   },
 ]
 
