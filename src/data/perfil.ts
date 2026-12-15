@@ -11,7 +11,7 @@ export const perfil = {
     'Crio interfaces responsivas com React, Next.js e TypeScript. Hoje mantenho no ar o GoBarber, um sistema de agendamento em produção que desenvolvi do login ao banco de dados.',
   sobre: [
     'Sou desenvolvedor front-end formado em Ciência da Computação. Meu principal trabalho é o GoBarber, uma plataforma de agendamento feita com Next.js e React, com login via JWT e consumo de API REST, que está em produção e que eu mantenho funcionando.',
-    'Também conheço o back-end (Sequelize, Python com FastAPI e SQL), o que facilita conversar com a API e entender o sistema por inteiro. Antes de programar em tempo integral, passei 2 anos no suporte técnico ao usuário, onde aprendi a ouvir quem usa o sistema e resolver o problema de verdade.',
+    'Também conheço o back-end (Sequelize, Python com FastAPI e SQL), o que facilita conversar com a API e entender o sistema por inteiro. Também passei 2 anos no suporte técnico ao usuário, onde aprendi a ouvir quem usa o sistema e resolver o problema de verdade.',
   ],
   destaques: [
     { icone: 'rocket', titulo: '1 sistema em produção', texto: 'GoBarber, com monitoramento de erros e rotinas automáticas' },
