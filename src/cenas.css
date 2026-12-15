@@ -1,0 +1,43 @@
+/* Cenas dos projetos. Só se movem quando estão na tela (.ativa). */
+.cena{aspect-ratio:16/10;overflow:hidden;background:var(--e);display:grid;place-items:center;color:#fff}
+.cena svg{display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cena>b{font-size:32px;font-stretch:110%;font-weight:800;padding:20px}
+.proj:hover .cena svg{transform:scale(1.05)}
+.cena:not(.ativa) svg *{animation-play-state:paused!important}
+.cena .branco{fill:#fff}.cena .claro{fill:var(--c)}.cena .preto{fill:#10211f}.cena .alerta{fill:#ff453a}.cena .amarelo{fill:#ffd166}
+.cena .escuro{fill:#0003}.cena .sombra{fill:color-mix(in srgb,var(--e) 72%,#000)}
+.cena .texto{fill:none;stroke:color-mix(in srgb,var(--e) 45%,#fff);stroke-width:5;stroke-linecap:round}
+
+.via{fill:none;stroke:var(--c);stroke-width:30;stroke-linecap:round}
+.faixa{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:9 9}
+.van{offset-path:path("M30 112C90 112 92 78 150 78S206 154 262 82");offset-rotate:auto;offset-distance:45%;animation:van 7s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes van{0%,6%{offset-distance:20%}88%,100%{offset-distance:84%}}
+
+.pele{fill:var(--c)}.pele-linha{fill:none;stroke:var(--c);stroke-width:20;stroke-linecap:round}
+.osso{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}.ponto{fill:#fff;stroke:var(--e);stroke-width:2}
+.dedo{transform-origin:0 0;animation:dedo 4s ease-in-out infinite}
+@keyframes dedo{0%,45%,100%{transform:none}60%,82%{transform:scaleY(.4)}}
+
+.pessoa{transform:translateX(152px);animation:pessoa 7s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes pessoa{0%{transform:translateX(-40px)}30%,82%{transform:translateX(152px)}100%{transform:translateX(370px)}}
+.mira{fill:none;stroke:#ffd166;stroke-width:4;animation:mira 7s infinite}
+@keyframes mira{0%,30%,90%,100%{stroke:#ffffff80}38%,82%{stroke:#ffd166}}
+.onda{fill:none;stroke:#ffd166;stroke-width:5;stroke-linecap:round;animation:onda 7s infinite}
+.o2{animation-delay:.15s}.o3{animation-delay:.3s}
+@keyframes onda{0%,44%{opacity:0}48%,54%{opacity:1}60%{opacity:0}64%,72%{opacity:1}80%,100%{opacity:0}}
+
+.grama{fill:#ffffff12}.risco{fill:none;stroke:#ffffff80;stroke-width:2}
+.passe{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 7;opacity:.7}
+.bola{transform:translate(128px,100px);animation:bola 8s ease-in-out infinite}
+@keyframes bola{0%,4%,100%{transform:translate(70px,60px) rotate(0)}16%,20%{transform:translate(128px,100px) rotate(180deg)}32%,36%{transform:translate(70px,142px) rotate(0)}50%,54%{transform:translate(196px,146px) rotate(540deg)}66%,70%{transform:translate(250px,100px) rotate(720deg)}82%,86%{transform:translate(186px,52px) rotate(540deg)}}
+
+.leitor{stroke:#ff453a;stroke-width:5;stroke-linecap:round;animation:leitor 6s ease-in-out infinite}
+@keyframes leitor{0%{transform:none}70%,90%{transform:translateY(120px)}100%{transform:none}}
+.lata{animation:lata 6s cubic-bezier(.3,1.4,.5,1) infinite backwards}
+.l2{animation-delay:.6s}.l3{animation-delay:1.2s}.l4{animation-delay:1.8s}.l5{animation-delay:2.4s}
+@keyframes lata{0%,8%{opacity:0;transform:translateY(-22px)}16%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+
+.folha{animation:5s cubic-bezier(.6,0,.2,1) infinite alternate}
+.f1{transform:translate(82px,104px) rotate(-12deg);animation-name:f1}.f2{transform:translate(160px,92px)}.f3{transform:translate(238px,104px) rotate(12deg);animation-name:f3}
+@keyframes f1{0%,25%{transform:translate(70px,104px) rotate(-12deg)}75%,100%{transform:translate(150px,102px) rotate(0)}}
+@keyframes f3{0%,25%{transform:translate(250px,104px) rotate(12deg)}75%,100%{transform:translate(170px,82px) rotate(0)}}

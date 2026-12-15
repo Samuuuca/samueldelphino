@@ -20,13 +20,6 @@ export const perfil = {
   ] as { icone: IconeNome; titulo: string; texto: string }[],
   // Para mostrar o botão "Baixar currículo", coloque o PDF em public/ e escreva o caminho aqui, por exemplo '/curriculo-samuel-delphino.pdf'.
   curriculo: '',
-  estatisticas: [
-    { valor: '1', texto: 'sistema em produção' },
-    { valor: '7', texto: 'projetos no portfólio' },
-    { valor: '2 anos', texto: 'de suporte técnico' },
-    { valor: '2025', texto: 'formado em Ciência da Computação' },
-  ],
-  palavras: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
   objetivo:
     'Estou procurando uma vaga de desenvolvedor front-end ou full stack júnior, presencial em Sorocaba e região ou remota.',
   email: 'samueldelphino12@gmail.com',
@@ -36,29 +29,37 @@ export const perfil = {
 
 export const tecnologias: { icone: IconeNome; grupo: string; descricao: string; itens: string[] }[] = [
   { icone: 'code', grupo: 'Front-end', descricao: 'Interfaces responsivas, componentes e integração com APIs.', itens: ['React', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Figma'] },
-  { icone: 'db', grupo: 'Back-end e dados', descricao: 'APIs, autenticação e modelagem de banco de dados.', itens: ['APIs REST', 'JWT', 'Sequelize', 'Python', 'FastAPI', 'PostgreSQL', 'MySQL'] },
+  { icone: 'db', grupo: 'Back-end e dados', descricao: 'APIs, autenticação e modelagem de banco de dados.', itens: ['API REST', 'JWT', 'Sequelize', 'Python', 'FastAPI', 'PostgreSQL', 'MySQL'] },
   { icone: 'tool', grupo: 'Ferramentas', descricao: 'Versionamento, build, deploy e monitoramento.', itens: ['Git e GitHub', 'Vite', 'Supabase', 'Sentry', 'Linux'] },
 ]
 
 export const gobarber = {
   periodo: 'Freelancer, out/2025 até hoje',
   resumo:
-    'Projeto full stack em que cuidei da interface, da autenticação, da API e do banco de dados, e que acompanho no dia a dia depois do lançamento.',
+    'Agenda online para barbearias. Cuidei da interface, da autenticação, da API, dos pagamentos e do banco de dados, e acompanho no dia a dia depois do lançamento.',
   feitos: [
     'Interface com agenda dinâmica e telas de gestão de clientes, serviços, horários e faturamento.',
     'Fluxo completo de login com JWT e sessão em cookies, consumindo a API REST do sistema.',
+    'Integração com o Mercado Pago para a assinatura mensal das barbearias.',
     'Banco de dados e regras do back-end estruturados com Sequelize.',
     'Monitoramento de erros com Sentry e rotinas automáticas de lembretes e backup.',
   ],
   fluxo: [
-    'O cliente escolhe serviço e horário',
-    'O sistema envia o lembrete',
-    'A barbearia acompanha a agenda do dia',
-    'O faturamento fica registrado',
+    'O cliente escolhe barbeiro, serviço e horário',
+    'A barbearia é avisada na hora',
+    'O barbeiro segue a agenda do dia',
+    'O faturamento aparece no painel',
+    'O cliente junta pontos de fidelidade',
   ],
-  stack: ['Next.js', 'React', 'JWT', 'API REST', 'Sequelize', 'Sentry'],
-  // Coloque aqui o endereço do sistema, se puder mostrá-lo publicamente.
-  link: '',
+  // O que o produto oferece hoje, conforme o site gobarber.app.br.
+  recursos: [
+    { titulo: 'Equipe', texto: 'Cada barbeiro com agenda, serviços e preços próprios.' },
+    { titulo: 'Página própria', texto: 'Um link para cada barbearia divulgar.' },
+    { titulo: 'Assinatura', texto: 'Três planos mensais, pagos pelo Mercado Pago.' },
+    { titulo: 'Sem instalar nada', texto: 'Funciona no navegador do celular e do computador.' },
+  ],
+  stack: ['Next.js', 'React', 'JWT', 'API REST', 'Sequelize', 'Mercado Pago', 'Sentry'],
+  link: 'https://gobarber.app.br/',
 }
 
 export type Categoria = 'front' | 'back' | 'python'
@@ -85,15 +86,16 @@ export const projetos: {
     stack: ['React', 'Vite', 'Supabase'],
     categoria: 'front',
     etiqueta: 'Faculdade',
-    cores: ['#0e4f4a', '#2bb3a3'],
+    cores: ['#0a47b8', '#5aa5ff'],
   },
   {
     nome: 'Facilibras',
     descricao: 'Projeto em equipe para ensino de Libras com reconhecimento de imagem e movimento: front-end em TypeScript integrado a uma API em FastAPI.',
     stack: ['TypeScript', 'Vite', 'FastAPI', 'PostgreSQL'],
     categoria: 'front',
-    etiqueta: 'Em equipe',
-    cores: ['#c23d22', '#ff8f78'],
+    etiqueta: 'TCC, em equipe',
+    cores: ['#b8185a', '#ff9dc3'],
+    codigo: 'https://github.com/facilibras',
   },
   {
     nome: 'Door Detect',
@@ -101,7 +103,7 @@ export const projetos: {
     stack: ['Python', 'YOLOv8', 'OpenCV'],
     categoria: 'python',
     etiqueta: 'Automação',
-    cores: ['#1d3b6b', '#4f86d9'],
+    cores: ['#2c2c31', '#8d8d98'],
     codigo: 'https://github.com/Samuuuca/door-dectector',
   },
   {
@@ -110,7 +112,7 @@ export const projetos: {
     stack: ['Python', 'FastAPI', 'Supabase'],
     categoria: 'back',
     etiqueta: 'API',
-    cores: ['#0a5c3a', '#36b37e'],
+    cores: ['#0b6b3c', '#4cc883'],
     codigo: 'https://github.com/Samuuuca/world_cup_api',
   },
   {
@@ -119,7 +121,7 @@ export const projetos: {
     stack: ['Python', 'Flask', 'Firebase'],
     categoria: 'back',
     etiqueta: 'Web',
-    cores: ['#7a4a00', '#e0a030'],
+    cores: ['#a34e00', '#ffb84d'],
     codigo: 'https://github.com/Samuuuca/smartstock',
   },
   {
@@ -128,7 +130,7 @@ export const projetos: {
     stack: ['Python'],
     categoria: 'python',
     etiqueta: 'Desktop',
-    cores: ['#4a2c6b', '#a07ad9'],
+    cores: ['#5527ad', '#b697ff'],
     codigo: 'https://github.com/Samuuuca/pdf_solutions',
   },
 ]
@@ -164,19 +166,71 @@ export const experiencias: { quando: string; tipo: string; titulo: string; atual
 export const formacao: { titulo: string; detalhe: string }[] = [
   { titulo: 'Bacharelado em Ciência da Computação', detalhe: 'Universidade Paulista, 2022 a 2025' },
   { titulo: 'Técnico em Administração integrado ao Ensino Médio', detalhe: 'ETEC de Piedade, 2019 a 2021' },
-  { titulo: 'Aplicação de Banco de Dados', detalhe: 'Fundação FAT, 2026' },
-  { titulo: 'Inglês básico', detalhe: 'SEST SENAT, 2025' },
 ]
 
-// Dados de exemplo para a ilustração da agenda no topo da página.
+// Cursos com certificado. Não publique os PDFs: eles mostram CPF.
+export const cursos: { nome: string; horas: number; instituicao: string; quando: string; conteudo: string; cor: string }[] = [
+  {
+    nome: 'Aplicação de Banco de Dados',
+    horas: 120,
+    instituicao: 'Fundação FAT e Governo de SP',
+    quando: 'Junho de 2026',
+    conteudo: 'Modelos relacionais e não relacionais, consultas e JOINs em MySQL e SQL Server, e painéis no Power BI.',
+    cor: '#0a47b8',
+  },
+  {
+    nome: 'Tecnologia Assistiva',
+    horas: 60,
+    instituicao: 'Faculdade IBRA',
+    quando: 'Novembro de 2025',
+    conteudo: 'Capacitação em recursos de acessibilidade, um tema próximo ao do Facilibras.',
+    cor: '#b8185a',
+  },
+  {
+    nome: 'Lei Geral de Proteção de Dados',
+    horas: 30,
+    instituicao: 'SEST SENAT',
+    quando: 'Novembro de 2025',
+    conteudo: 'Bases legais, direitos do titular, incidentes de segurança e relatório de impacto.',
+    cor: '#46464f',
+  },
+  {
+    nome: 'Gestão de informações e novas tecnologias',
+    horas: 30,
+    instituicao: 'SEST SENAT',
+    quando: 'Novembro de 2025',
+    conteudo: 'Sociedade da informação, logística e uso de tecnologia em transportes.',
+    cor: '#0b6b3c',
+  },
+  {
+    nome: 'Inglês básico para atendimento, A1',
+    horas: 20,
+    instituicao: 'SEST SENAT',
+    quando: 'Agosto de 2025',
+    conteudo: 'Apresentações, orientações, perguntas frequentes e frases para conversa e networking.',
+    cor: '#a34e00',
+  },
+  {
+    nome: 'Desbravando o Excel',
+    horas: 4,
+    instituicao: 'SEST SENAT',
+    quando: 'Novembro de 2025',
+    conteudo: 'Navegação pela planilha, edição de conteúdo e formatação.',
+    cor: '#5527ad',
+  },
+]
+
+// Dados de exemplo para a demonstração do GoBarber. Os preços também são fictícios.
 export const agendaExemplo = {
-  dias: ['Seg 14', 'Ter 15', 'Qua 16', 'Qui 17', 'Sex 18', 'Sáb 19'],
-  diaAtivo: 'Qua 16',
+  titulo: 'Quarta, 16',
   horarios: [
-    { hora: '09:00', cliente: 'Rafael', servico: 'Corte e barba', status: 'Confirmado' },
-    { hora: '10:00', cliente: 'Lucas', servico: 'Corte', status: 'Confirmado' },
-    { hora: '11:00', cliente: 'Horário livre', servico: '', status: 'Livre' },
-    { hora: '13:30', cliente: 'Bruno', servico: 'Barba', status: 'Confirmado' },
-    { hora: '15:00', cliente: 'Diego', servico: 'Corte infantil', status: 'Lembrete enviado' },
-  ],
+    { hora: '09:00', cliente: 'Rafael', servico: 'Corte e barba', preco: 60 },
+    { hora: '10:00', cliente: 'Lucas', servico: 'Corte', preco: 40 },
+    { hora: '11:00', cliente: 'Você', servico: 'Corte', preco: 40, reserva: true },
+    { hora: '13:30', cliente: 'Bruno', servico: 'Barba', preco: 30 },
+    { hora: '15:00', cliente: 'Diego', servico: 'Corte infantil', preco: 35 },
+  ] as { hora: string; cliente: string; servico: string; preco: number; reserva?: boolean }[],
 }
+
+// Tecnologias deste site, usadas na seção "Tecnologias" para mostrar onde cada uma aparece.
+export const stackDestePortfolio = ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3', 'Git e GitHub']

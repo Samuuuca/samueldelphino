@@ -12,9 +12,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700&family=Inter:opsz,wght@14..32,400..700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Aplica o tema e a cor antes da primeira pintura, para a página não piscar.
+      ;(function () {
+        var tema = null
+        var acento = null
+        try {
+          tema = localStorage.getItem('tema')
+          acento = localStorage.getItem('acento')
+        } catch (e) {}
+        document.documentElement.dataset.acento = acento || 'azul'
+        document.documentElement.dataset.theme =
+          tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>
